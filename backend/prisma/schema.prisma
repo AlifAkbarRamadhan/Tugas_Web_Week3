@@ -1,0 +1,38 @@
+// Prisma schema untuk back-end halaman profil
+// Dokumentasi: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Hari kuliah. Memakai enum agar nilai yang masuk pasti valid
+/// dan urutan sort mengikuti urutan hari (SENIN -> SABTU).
+enum Hari {
+  SENIN
+  SELASA
+  RABU
+  KAMIS
+  JUMAT
+  SABTU
+}
+
+model Jadwal {
+  id         Int      @id @default(autoincrement())
+  hari       Hari
+  jamMulai   String   @map("jam_mulai") @db.Char(5)     // "07:30"
+  jamSelesai String   @map("jam_selesai") @db.Char(5)   // "10:30"
+  mataKuliah String   @map("mata_kuliah") @db.VarChar(100)
+  ruang      String   @db.VarChar(30)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  /// Satu mahasiswa tidak mungkin punya dua kuliah yang dimulai
+  /// pada hari dan jam yang sama -> mencegah jadwal bentrok.
+  @@unique([hari, jamMulai], name: "hari_jamMulai")
+  @@map("jadwal")
+}
