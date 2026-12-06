@@ -206,7 +206,7 @@ input:focus, textarea:focus {
 button {
   background: #2c3e50;
   color: #fff;
-  border: none;
+  border: #fff 2px solid;
   padding: 10px;
   border-radius: 4px;
   cursor: pointer;
@@ -215,7 +215,7 @@ button {
 }
 
 button:hover {
-  background: #1abc9c;
+  background: #fff;
   transform: translateY(-2px);
 }
 
@@ -247,7 +247,9 @@ footer {
 }
 
 .toggle-btn:hover {
-  background: #1abc9c;
+  background: #fff;
+  border: black 2px solid;
+  color: black;
 }
 
 .toggle-btn:active {
